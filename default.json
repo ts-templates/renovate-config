@@ -1,7 +1,16 @@
 {
   "extends": [
-    "config:base",
+    // Use Renovate's best practices, including SHA pinning for GitHub Actions and digest pinning for Docker.
+    "config:best-practices",
+    // Open a separate PR for each available major version.
     ":separateMultipleMajorReleases",
-    ":separatePatchReleases"
-  ]
+    // Open patch update PRs separately from minor update PRs.
+    ":separatePatchReleases",
+    // Update annotated *_VERSION environment variables according to each repository's configuration.
+    "customManagers:githubActionsVersions"
+  ],
+  // Enable experimental support to use npm, pnpm, and Yarn release-age settings when evaluating updates.
+  "npm": {
+    "minimumReleaseAgePackageManagerSync": true
+  }
 }
